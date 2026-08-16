@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -2554,4 +2555,2562 @@
 
 
 </body>
+=======
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FreshMart - Online Food Mart</title>
+
+    <!-- Bootstrap -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <!-- Font Awesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <!-- Google Font -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f8faf7;
+            color: #222;
+        }
+
+        /* =========================
+           VARIABLES
+        ========================= */
+
+        :root {
+            --green: #198754;
+            --dark-green: #0b5d3b;
+            --light-green: #e9f7ef;
+            --orange: #ff8c00;
+            --yellow: #ffc107;
+            --dark: #17251d;
+            --white: #ffffff;
+            --gray: #6c757d;
+        }
+
+        /* =========================
+           TOP BAR
+        ========================= */
+
+        .top-bar {
+            background: var(--dark-green);
+            color: white;
+            padding: 8px 0;
+            font-size: 13px;
+        }
+
+        .top-bar-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .top-bar i {
+            margin-right: 6px;
+        }
+
+        /* =========================
+           NAVBAR
+        ========================= */
+
+        .navbar {
+            background: white;
+            padding: 15px 0;
+            box-shadow: 0 3px 20px rgba(0,0,0,0.06);
+            position: sticky;
+            top: 0;
+            z-index: 999;
+        }
+
+        .navbar-brand {
+            font-size: 27px;
+            font-weight: 800;
+            color: var(--green) !important;
+        }
+
+        .navbar-brand span {
+            color: var(--orange);
+        }
+
+        .nav-link {
+            font-weight: 500;
+            color: #333 !important;
+            margin: 0 8px;
+            transition: .3s;
+        }
+
+        .nav-link:hover {
+            color: var(--green) !important;
+        }
+
+        .nav-icons {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .nav-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: var(--light-green);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--green);
+            cursor: pointer;
+            position: relative;
+            transition: .3s;
+        }
+
+        .nav-icon:hover {
+            background: var(--green);
+            color: white;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -4px;
+            right: -4px;
+            background: var(--orange);
+            color: white;
+            width: 19px;
+            height: 19px;
+            border-radius: 50%;
+            font-size: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* =========================
+           HERO
+        ========================= */
+
+        .hero {
+            min-height: 620px;
+            background:
+                linear-gradient(
+                    90deg,
+                    rgba(7,55,34,.94),
+                    rgba(7,55,34,.65),
+                    rgba(7,55,34,.15)
+                ),
+                url("https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1800&q=85");
+
+            background-size: cover;
+            background-position: center;
+
+            display: flex;
+            align-items: center;
+
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            border-radius: 50%;
+            background: rgba(255,193,7,.12);
+            filter: blur(80px);
+            right: -100px;
+            top: -100px;
+        }
+
+        .hero-content {
+            color: white;
+            max-width: 650px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-small {
+            color: #ffd66b;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        .hero h1 {
+            font-size: 58px;
+            line-height: 1.15;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            color: #ffd34e;
+        }
+
+        .hero p {
+            font-size: 17px;
+            line-height: 1.8;
+            margin-bottom: 30px;
+            color: #e8eee9;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn-main {
+            background: var(--orange);
+            color: white;
+            border: none;
+            padding: 13px 27px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: .3s;
+        }
+
+        .btn-main:hover {
+            background: #e87900;
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .btn-white {
+            background: white;
+            color: var(--dark-green);
+            padding: 13px 27px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: .3s;
+        }
+
+        .btn-white:hover {
+            transform: translateY(-3px);
+            background: #f1f1f1;
+        }
+
+        /* =========================
+           SECTION
+        ========================= */
+
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .section-title small {
+            color: var(--green);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .section-title h2 {
+            font-size: 38px;
+            font-weight: 800;
+            margin-top: 8px;
+        }
+
+        .section-title p {
+            color: var(--gray);
+            max-width: 600px;
+            margin: 12px auto;
+        }
+
+        /* =========================
+           CATEGORIES
+        ========================= */
+
+        .category-card {
+            background: white;
+            padding: 25px 15px;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 8px 30px rgba(0,0,0,.06);
+            transition: .35s;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .category-card:hover,
+        .category-card.active {
+            transform: translateY(-8px);
+            border-color: #bce7cd;
+            box-shadow: 0 15px 35px rgba(25,135,84,.15);
+        }
+
+        .category-img {
+            width: 95px;
+            height: 95px;
+            object-fit: cover;
+            border-radius: 50%;
+            margin-bottom: 15px;
+        }
+
+        .category-card h5 {
+            font-weight: 600;
+            margin: 0;
+        }
+
+        .category-card p {
+            font-size: 13px;
+            color: var(--gray);
+            margin-top: 5px;
+        }
+
+        /* =========================
+           SEARCH
+        ========================= */
+
+        .search-box {
+            max-width: 700px;
+            margin: 0 auto 45px;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            height: 55px;
+            border: none;
+            background: white;
+            border-radius: 30px;
+            padding: 0 60px 0 25px;
+            box-shadow: 0 8px 30px rgba(0,0,0,.07);
+            outline: none;
+        }
+
+        .search-box button {
+            position: absolute;
+            right: 7px;
+            top: 6px;
+            width: 43px;
+            height: 43px;
+            border: none;
+            border-radius: 50%;
+            background: var(--green);
+            color: white;
+        }
+
+        /* =========================
+           PRODUCT CARD
+        ========================= */
+
+        .product-card {
+            background: white;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 7px 25px rgba(0,0,0,.06);
+            transition: .35s;
+            height: 100%;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0,0,0,.12);
+        }
+
+        .product-image {
+            height: 230px;
+            width: 100%;
+            object-fit: cover;
+        }
+
+        .product-body {
+            padding: 20px;
+        }
+
+        .product-category {
+            font-size: 12px;
+            color: var(--green);
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .product-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin: 6px 0;
+        }
+
+        .rating {
+            color: #ffc107;
+            font-size: 13px;
+        }
+
+        .product-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 15px;
+        }
+
+        .price {
+            color: var(--dark-green);
+            font-size: 20px;
+            font-weight: 800;
+        }
+
+        .add-cart {
+            width: 42px;
+            height: 42px;
+            border: none;
+            border-radius: 50%;
+            background: var(--green);
+            color: white;
+            transition: .3s;
+        }
+
+        .add-cart:hover {
+            background: var(--orange);
+            transform: scale(1.08);
+        }
+
+        .discount {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--orange);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        /* =========================
+           OFFER
+        ========================= */
+
+        .offer-section {
+            padding: 30px 0 70px;
+        }
+
+        .offer-banner {
+            min-height: 280px;
+            border-radius: 25px;
+            overflow: hidden;
+            background:
+                linear-gradient(
+                    90deg,
+                    rgba(7,72,43,.95),
+                    rgba(7,72,43,.65)
+                ),
+                url("https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1500&q=80");
+
+            background-size: cover;
+            background-position: center;
+
+            display: flex;
+            align-items: center;
+            padding: 50px;
+            color: white;
+        }
+
+        .offer-content {
+            max-width: 600px;
+        }
+
+        .offer-content h2 {
+            font-size: 38px;
+            font-weight: 800;
+        }
+
+        .offer-content p {
+            color: #dcebe2;
+            margin: 15px 0 25px;
+        }
+
+        /* =========================
+           FEATURES
+        ========================= */
+
+        .feature-card {
+            background: white;
+            border-radius: 18px;
+            padding: 30px;
+            text-align: center;
+            height: 100%;
+            box-shadow: 0 7px 25px rgba(0,0,0,.05);
+        }
+
+        .feature-icon {
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            background: var(--light-green);
+            color: var(--green);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 25px;
+            margin: 0 auto 20px;
+        }
+
+        .feature-card h4 {
+            font-size: 19px;
+            font-weight: 700;
+        }
+
+        .feature-card p {
+            color: var(--gray);
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        /* =========================
+           NEWSLETTER
+        ========================= */
+
+        .newsletter {
+            background: #eaf7ef;
+            padding: 70px 0;
+        }
+
+        .newsletter-box {
+            text-align: center;
+            max-width: 700px;
+            margin: auto;
+        }
+
+        .newsletter-box h2 {
+            font-size: 35px;
+            font-weight: 800;
+        }
+
+        .newsletter-box p {
+            color: var(--gray);
+            margin: 12px 0 25px;
+        }
+
+        .newsletter-form {
+            display: flex;
+            background: white;
+            border-radius: 40px;
+            padding: 5px;
+            box-shadow: 0 5px 20px rgba(0,0,0,.06);
+        }
+
+        .newsletter-form input {
+            border: none;
+            outline: none;
+            flex: 1;
+            padding: 12px 20px;
+            border-radius: 30px;
+        }
+
+        .newsletter-form button {
+            border: none;
+            background: var(--green);
+            color: white;
+            border-radius: 30px;
+            padding: 0 25px;
+            font-weight: 600;
+        }
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        footer {
+            background: #10271c;
+            color: white;
+            padding: 65px 0 20px;
+        }
+
+        .footer-brand {
+            font-size: 28px;
+            font-weight: 800;
+            color: #5dd28c;
+        }
+
+        .footer-brand span {
+            color: #ff9b20;
+        }
+
+        footer p {
+            color: #b9c7be;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        footer h5 {
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        footer ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        footer li {
+            margin-bottom: 10px;
+        }
+
+        footer a {
+            color: #b9c7be;
+            text-decoration: none;
+            font-size: 14px;
+            transition: .3s;
+        }
+
+        footer a:hover {
+            color: white;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .social-icons a {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: rgba(255,255,255,.1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+        }
+
+        .copyright {
+            border-top: 1px solid rgba(255,255,255,.1);
+            margin-top: 45px;
+            padding-top: 20px;
+            text-align: center;
+            color: #91a198;
+            font-size: 13px;
+        }
+
+        /* =========================
+           CART SIDEBAR
+        ========================= */
+
+        .cart-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,.5);
+            z-index: 2000;
+            display: none;
+        }
+
+        .cart-overlay.show {
+            display: block;
+        }
+
+        .cart-sidebar {
+            position: fixed;
+            right: -430px;
+            top: 0;
+            height: 100vh;
+            width: 400px;
+            max-width: 90%;
+            background: white;
+            z-index: 2001;
+            transition: .4s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cart-sidebar.show {
+            right: 0;
+        }
+
+        .cart-header {
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cart-header h4 {
+            margin: 0;
+            font-weight: 700;
+        }
+
+        .close-cart {
+            border: none;
+            background: transparent;
+            font-size: 22px;
+        }
+
+        .cart-items {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+        }
+
+        .cart-item {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 18px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .cart-item img {
+            width: 70px;
+            height: 70px;
+            border-radius: 10px;
+            object-fit: cover;
+        }
+
+        .cart-item-info {
+            flex: 1;
+        }
+
+        .cart-item-info h6 {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .cart-price {
+            color: var(--green);
+            font-weight: 700;
+        }
+
+        .quantity {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .quantity button {
+            width: 25px;
+            height: 25px;
+            border: none;
+            background: #eaf7ef;
+            color: var(--green);
+            border-radius: 5px;
+        }
+
+        .cart-footer {
+            padding: 20px;
+            border-top: 1px solid #eee;
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 19px;
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            border: none;
+            background: var(--green);
+            color: white;
+            padding: 13px;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+
+        .empty-cart {
+            text-align: center;
+            color: #888;
+            padding-top: 70px;
+        }
+
+        .empty-cart i {
+            font-size: 50px;
+            color: #b9d9c5;
+            margin-bottom: 15px;
+        }
+
+        /* =========================
+           ANIMATION
+        ========================= */
+
+        .fade-up {
+            animation: fadeUp .8s ease forwards;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+        @media (max-width: 991px) {
+
+            .hero h1 {
+                font-size: 45px;
+            }
+
+            .nav-icons {
+                margin-top: 15px;
+            }
+
+        }
+
+        @media (max-width: 767px) {
+
+            .top-bar {
+                display: none;
+            }
+
+            .hero {
+                min-height: 580px;
+                background-position: 65% center;
+            }
+
+            .hero h1 {
+                font-size: 38px;
+            }
+
+            .hero p {
+                font-size: 14px;
+            }
+
+            .section {
+                padding: 55px 0;
+            }
+
+            .section-title h2 {
+                font-size: 30px;
+            }
+
+            .offer-banner {
+                padding: 30px;
+                min-height: 350px;
+            }
+
+            .offer-content h2 {
+                font-size: 30px;
+            }
+
+            .newsletter-form {
+                flex-direction: column;
+                background: transparent;
+                box-shadow: none;
+                gap: 10px;
+            }
+
+            .newsletter-form input {
+                height: 50px;
+            }
+
+            .newsletter-form button {
+                height: 50px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================
+     TOP BAR
+========================= -->
+
+<div class="top-bar">
+
+    <div class="container">
+
+        <div class="top-bar-content">
+
+            <div>
+                <i class="fa-solid fa-truck"></i>
+                Free delivery on orders above Rs. 2000
+            </div>
+
+            <div>
+                <i class="fa-solid fa-phone"></i>
+                +92 300 1234567
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =========================
+     NAVBAR
+========================= -->
+
+<nav class="navbar navbar-expand-lg">
+
+    <div class="container">
+
+        <a class="navbar-brand" href="#">
+            Fresh<span>Mart</span>
+        </a>
+
+        <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#mainNav"
+        >
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+
+        <div class="collapse navbar-collapse" id="mainNav">
+
+            <ul class="navbar-nav mx-auto">
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#home">Home</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#categories">Categories</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#products">Products</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#offers">Offers</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#contact">Contact</a>
+                </li>
+
+            </ul>
+
+
+            <div class="nav-icons">
+
+                <div class="nav-icon" onclick="focusSearch()">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                </div>
+
+
+                <div
+                    class="nav-icon"
+                    onclick="openCart()"
+                >
+
+                    <i class="fa-solid fa-cart-shopping"></i>
+
+                    <span
+                        class="cart-count"
+                        id="cartCount"
+                    >
+                        0
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+<!-- =========================
+     HERO
+========================= -->
+
+<section class="hero" id="home">
+
+    <div class="container">
+
+        <div class="hero-content fade-up">
+
+            <div class="hero-small">
+                Fresh • Healthy • Delivered
+            </div>
+
+            <h1>
+                Fresh Food,
+                <span>Fresh Life.</span>
+            </h1>
+
+            <p>
+                Shop fresh groceries, fruits, vegetables,
+                dairy products, snacks and everyday essentials
+                from the comfort of your home.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a
+                    href="#products"
+                    class="btn-main"
+                >
+                    Shop Now
+                    <i class="fa-solid fa-arrow-right ms-2"></i>
+                </a>
+
+                <a
+                    href="#categories"
+                    class="btn-white"
+                >
+                    Explore Categories
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     CATEGORIES
+========================= -->
+
+<section
+    class="section"
+    id="categories"
+>
+
+    <div class="container">
+
+        <div class="section-title">
+
+            <small>Shop by Category</small>
+
+            <h2>What are you looking for?</h2>
+
+            <p>
+                Find everything you need for your kitchen
+                in one convenient place.
+            </p>
+
+        </div>
+
+
+        <div class="row g-4">
+
+
+            <div class="col-6 col-md-3">
+
+                <div
+                    class="category-card active"
+                    onclick="filterProducts('all', this)"
+                >
+
+                    <img
+                        class="category-img"
+                        src="https://images.unsplash.com/photo-1610832958506-aa56368176cf?auto=format&fit=crop&w=400&q=80"
+                        alt="Fruits"
+                    >
+
+                    <h5>Fruits</h5>
+
+                    <p>Fresh & juicy</p>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-6 col-md-3">
+
+                <div
+                    class="category-card"
+                    onclick="filterProducts('vegetables', this)"
+                >
+
+                    <img
+                        class="category-img"
+                        src="https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=400&q=80"
+                        alt="Vegetables"
+                    >
+
+                    <h5>Vegetables</h5>
+
+                    <p>Farm fresh</p>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-6 col-md-3">
+
+                <div
+                    class="category-card"
+                    onclick="filterProducts('dairy', this)"
+                >
+
+                    <img
+                        class="category-img"
+                        src="https://images.unsplash.com/photo-1628088062854-d1870b4553da?auto=format&fit=crop&w=400&q=80"
+                        alt="Dairy"
+                    >
+
+                    <h5>Dairy</h5>
+
+                    <p>Pure & fresh</p>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-6 col-md-3">
+
+                <div
+                    class="category-card"
+                    onclick="filterProducts('snacks', this)"
+                >
+
+                    <img
+                        class="category-img"
+                        src="https://images.unsplash.com/photo-1621939514649-280e2aa9f5b1?auto=format&fit=crop&w=400&q=80"
+                        alt="Snacks"
+                    >
+
+                    <h5>Snacks</h5>
+
+                    <p>Tasty treats</p>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     PRODUCTS
+========================= -->
+
+<section
+    class="section pt-0"
+    id="products"
+>
+
+    <div class="container">
+
+
+        <div class="section-title">
+
+            <small>Our Products</small>
+
+            <h2>Fresh Picks For You</h2>
+
+            <p>
+                Quality products carefully selected
+                for your everyday needs.
+            </p>
+
+        </div>
+
+
+        <!-- SEARCH -->
+
+        <div class="search-box">
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search fruits, vegetables, milk, snacks..."
+                onkeyup="searchProducts()"
+            >
+
+            <button>
+
+                <i class="fa-solid fa-search"></i>
+
+            </button>
+
+        </div>
+
+
+        <div
+            class="row g-4"
+            id="productContainer"
+        >
+
+
+            <!-- PRODUCT 1 -->
+
+            <div
+                class="col-12 col-sm-6 col-lg-3 product-item"
+                data-category="fruits"
+                data-name="Fresh Red Apples"
+            >
+
+                <div class="product-card">
+
+                    <span class="discount">
+                        15% OFF
+                    </span>
+
+                    <img
+                        class="product-image"
+                        src="https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?auto=format&fit=crop&w=700&q=80"
+                        alt="Apple"
+                    >
+
+                    <div class="product-body">
+
+                        <div class="product-category">
+                            Fruits
+                        </div>
+
+                        <div class="product-title">
+                            Fresh Red Apples
+                        </div>
+
+                        <div class="rating">
+                            ★★★★★
+                            <span class="text-muted">
+                                (24)
+                            </span>
+                        </div>
+
+                        <div class="product-bottom">
+
+                            <div class="price">
+                                Rs. 450
+                            </div>
+
+                            <button
+                                class="add-cart"
+                                onclick="addToCart(
+                                    'Fresh Red Apples',
+                                    450,
+                                    'https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?auto=format&fit=crop&w=300&q=80'
+                                )"
+                            >
+
+                                <i class="fa-solid fa-plus"></i>
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- PRODUCT 2 -->
+
+            <div
+                class="col-12 col-sm-6 col-lg-3 product-item"
+                data-category="vegetables"
+                data-name="Fresh Green Broccoli"
+            >
+
+                <div class="product-card">
+
+                    <span class="discount">
+                        10% OFF
+                    </span>
+
+                    <img
+                        class="product-image"
+                        src="https://images.unsplash.com/photo-1459411621453-7b03977f4bfc?auto=format&fit=crop&w=700&q=80"
+                        alt="Broccoli"
+                    >
+
+                    <div class="product-body">
+
+                        <div class="product-category">
+                            Vegetables
+                        </div>
+
+                        <div class="product-title">
+                            Fresh Broccoli
+                        </div>
+
+                        <div class="rating">
+                            ★★★★★
+                            <span class="text-muted">
+                                (18)
+                            </span>
+                        </div>
+
+                        <div class="product-bottom">
+
+                            <div class="price">
+                                Rs. 280
+                            </div>
+
+                            <button
+                                class="add-cart"
+                                onclick="addToCart(
+                                    'Fresh Broccoli',
+                                    280,
+                                    'https://images.unsplash.com/photo-1459411621453-7b03977f4bfc?auto=format&fit=crop&w=300&q=80'
+                                )"
+                            >
+
+                                <i class="fa-solid fa-plus"></i>
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- PRODUCT 3 -->
+
+            <div
+                class="col-12 col-sm-6 col-lg-3 product-item"
+                data-category="dairy"
+                data-name="Fresh Milk"
+            >
+
+                <div class="product-card">
+
+                    <img
+                        class="product-image"
+                        src="https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&w=700&q=80"
+                        alt="Milk"
+                    >
+
+                    <div class="product-body">
+
+                        <div class="product-category">
+                            Dairy
+                        </div>
+
+                        <div class="product-title">
+                            Fresh Farm Milk
+                        </div>
+
+                        <div class="rating">
+                            ★★★★★
+                            <span class="text-muted">
+                                (31)
+                            </span>
+                        </div>
+
+                        <div class="product-bottom">
+
+                            <div class="price">
+                                Rs. 220
+                            </div>
+
+                            <button
+                                class="add-cart"
+                                onclick="addToCart(
+                                    'Fresh Farm Milk',
+                                    220,
+                                    'https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&w=300&q=80'
+                                )"
+                            >
+
+                                <i class="fa-solid fa-plus"></i>
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- PRODUCT 4 -->
+
+            <div
+                class="col-12 col-sm-6 col-lg-3 product-item"
+                data-category="snacks"
+                data-name="Chocolate Cookies"
+            >
+
+                <div class="product-card">
+
+                    <span class="discount">
+                        20% OFF
+                    </span>
+
+                    <img
+                        class="product-image"
+                        src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=700&q=80"
+                        alt="Cookies"
+                    >
+
+                    <div class="product-body">
+
+                        <div class="product-category">
+                            Snacks
+                        </div>
+
+                        <div class="product-title">
+                            Chocolate Cookies
+                        </div>
+
+                        <div class="rating">
+                            ★★★★★
+                            <span class="text-muted">
+                                (42)
+                            </span>
+                        </div>
+
+                        <div class="product-bottom">
+
+                            <div class="price">
+                                Rs. 350
+                            </div>
+
+                            <button
+                                class="add-cart"
+                                onclick="addToCart(
+                                    'Chocolate Cookies',
+                                    350,
+                                    'https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=300&q=80'
+                                )"
+                            >
+
+                                <i class="fa-solid fa-plus"></i>
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- PRODUCT 5 -->
+
+            <div
+                class="col-12 col-sm-6 col-lg-3 product-item"
+                data-category="fruits"
+                data-name="Fresh Bananas"
+            >
+
+                <div class="product-card">
+
+                    <img
+                        class="product-image"
+                        src="https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?auto=format&fit=crop&w=700&q=80"
+                        alt="Bananas"
+                    >
+
+                    <div class="product-body">
+
+                        <div class="product-category">
+                            Fruits
+                        </div>
+
+                        <div class="product-title">
+                            Fresh Bananas
+                        </div>
+
+                        <div class="rating">
+                            ★★★★★
+                            <span class="text-muted">
+                                (27)
+                            </span>
+                        </div>
+
+                        <div class="product-bottom">
+
+                            <div class="price">
+                                Rs. 180
+                            </div>
+
+                            <button
+                                class="add-cart"
+                                onclick="addToCart(
+                                    'Fresh Bananas',
+                                    180,
+                                    'https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?auto=format&fit=crop&w=300&q=80'
+                                )"
+                            >
+
+                                <i class="fa-solid fa-plus"></i>
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- PRODUCT 6 -->
+
+            <div
+                class="col-12 col-sm-6 col-lg-3 product-item"
+                data-category="vegetables"
+                data-name="Fresh Tomatoes"
+            >
+
+                <div class="product-card">
+
+                    <span class="discount">
+                        12% OFF
+                    </span>
+
+                    <img
+                        class="product-image"
+                        src="https://images.unsplash.com/photo-1546094096-0df4bcaaa337?auto=format&fit=crop&w=700&q=80"
+                        alt="Tomatoes"
+                    >
+
+                    <div class="product-body">
+
+                        <div class="product-category">
+                            Vegetables
+                        </div>
+
+                        <div class="product-title">
+                            Fresh Tomatoes
+                        </div>
+
+                        <div class="rating">
+                            ★★★★★
+                            <span class="text-muted">
+                                (22)
+                            </span>
+                        </div>
+
+                        <div class="product-bottom">
+
+                            <div class="price">
+                                Rs. 160
+                            </div>
+
+                            <button
+                                class="add-cart"
+                                onclick="addToCart(
+                                    'Fresh Tomatoes',
+                                    160,
+                                    'https://images.unsplash.com/photo-1546094096-0df4bcaaa337?auto=format&fit=crop&w=300&q=80'
+                                )"
+                            >
+
+                                <i class="fa-solid fa-plus"></i>
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- PRODUCT 7 -->
+
+            <div
+                class="col-12 col-sm-6 col-lg-3 product-item"
+                data-category="dairy"
+                data-name="Cheese Block"
+            >
+
+                <div class="product-card">
+
+                    <img
+                        class="product-image"
+                        src="https://images.unsplash.com/photo-1486297678162-eb2a19b0a32d?auto=format&fit=crop&w=700&q=80"
+                        alt="Cheese"
+                    >
+
+                    <div class="product-body">
+
+                        <div class="product-category">
+                            Dairy
+                        </div>
+
+                        <div class="product-title">
+                            Premium Cheese
+                        </div>
+
+                        <div class="rating">
+                            ★★★★★
+                            <span class="text-muted">
+                                (19)
+                            </span>
+                        </div>
+
+                        <div class="product-bottom">
+
+                            <div class="price">
+                                Rs. 750
+                            </div>
+
+                            <button
+                                class="add-cart"
+                                onclick="addToCart(
+                                    'Premium Cheese',
+                                    750,
+                                    'https://images.unsplash.com/photo-1486297678162-eb2a19b0a32d?auto=format&fit=crop&w=300&q=80'
+                                )"
+                            >
+
+                                <i class="fa-solid fa-plus"></i>
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- PRODUCT 8 -->
+
+            <div
+                class="col-12 col-sm-6 col-lg-3 product-item"
+                data-category="snacks"
+                data-name="Potato Chips"
+            >
+
+                <div class="product-card">
+
+                    <img
+                        class="product-image"
+                        src="https://images.unsplash.com/photo-1566478989037-eec170784d0b?auto=format&fit=crop&w=700&q=80"
+                        alt="Chips"
+                    >
+
+                    <div class="product-body">
+
+                        <div class="product-category">
+                            Snacks
+                        </div>
+
+                        <div class="product-title">
+                            Potato Chips
+                        </div>
+
+                        <div class="rating">
+                            ★★★★★
+                            <span class="text-muted">
+                                (35)
+                            </span>
+                        </div>
+
+                        <div class="product-bottom">
+
+                            <div class="price">
+                                Rs. 250
+                            </div>
+
+                            <button
+                                class="add-cart"
+                                onclick="addToCart(
+                                    'Potato Chips',
+                                    250,
+                                    'https://images.unsplash.com/photo-1566478989037-eec170784d0b?auto=format&fit=crop&w=300&q=80'
+                                )"
+                            >
+
+                                <i class="fa-solid fa-plus"></i>
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     OFFER
+========================= -->
+
+<section
+    class="offer-section"
+    id="offers"
+>
+
+    <div class="container">
+
+        <div class="offer-banner">
+
+            <div class="offer-content">
+
+                <small>
+                    LIMITED TIME OFFER
+                </small>
+
+                <h2>
+                    Get 25% OFF
+                    Your First Order
+                </h2>
+
+                <p>
+                    Start your healthy shopping journey
+                    today and enjoy amazing savings.
+                </p>
+
+                <a
+                    href="#products"
+                    class="btn-main"
+                >
+                    Shop Now
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     FEATURES
+========================= -->
+
+<section class="section">
+
+    <div class="container">
+
+        <div class="section-title">
+
+            <small>Why FreshMart?</small>
+
+            <h2>Shopping Made Simple</h2>
+
+        </div>
+
+
+        <div class="row g-4">
+
+
+            <div class="col-md-4">
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">
+
+                        <i class="fa-solid fa-truck-fast"></i>
+
+                    </div>
+
+                    <h4>Fast Delivery</h4>
+
+                    <p>
+                        Get your groceries delivered quickly
+                        and safely right to your doorstep.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-4">
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">
+
+                        <i class="fa-solid fa-leaf"></i>
+
+                    </div>
+
+                    <h4>Fresh Products</h4>
+
+                    <p>
+                        We carefully select fresh and
+                        quality products for your family.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-4">
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">
+
+                        <i class="fa-solid fa-shield-heart"></i>
+
+                    </div>
+
+                    <h4>Secure Shopping</h4>
+
+                    <p>
+                        Shop confidently with a simple,
+                        secure and convenient experience.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     NEWSLETTER
+========================= -->
+
+<section class="newsletter">
+
+    <div class="container">
+
+        <div class="newsletter-box">
+
+            <h2>
+                Stay Fresh With Us
+            </h2>
+
+            <p>
+                Subscribe to receive exclusive offers,
+                new product updates and weekly deals.
+            </p>
+
+            <form
+                class="newsletter-form"
+                onsubmit="subscribeNewsletter(event)"
+            >
+
+                <input
+                    type="email"
+                    placeholder="Enter your email address"
+                    required
+                >
+
+                <button type="submit">
+                    Subscribe
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer id="contact">
+
+    <div class="container">
+
+        <div class="row g-4">
+
+
+            <div class="col-lg-4">
+
+                <div class="footer-brand">
+                    Fresh<span>Mart</span>
+                </div>
+
+                <p class="mt-3">
+                    Your trusted online food mart for fresh
+                    groceries, fruits, vegetables, dairy,
+                    snacks and everyday essentials.
+                </p>
+
+                <div class="social-icons">
+
+                    <a href="#">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+
+                    <a href="#">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+
+                    <a href="#">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+
+                    <a href="#">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-6 col-lg-2">
+
+                <h5>Quick Links</h5>
+
+                <ul>
+
+                    <li>
+                        <a href="#home">Home</a>
+                    </li>
+
+                    <li>
+                        <a href="#categories">Categories</a>
+                    </li>
+
+                    <li>
+                        <a href="#products">Products</a>
+                    </li>
+
+                    <li>
+                        <a href="#offers">Offers</a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+
+            <div class="col-6 col-lg-2">
+
+                <h5>Categories</h5>
+
+                <ul>
+
+                    <li>
+                        <a href="#">Fruits</a>
+                    </li>
+
+                    <li>
+                        <a href="#">Vegetables</a>
+                    </li>
+
+                    <li>
+                        <a href="#">Dairy</a>
+                    </li>
+
+                    <li>
+                        <a href="#">Snacks</a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+
+            <div class="col-lg-4">
+
+                <h5>Contact Us</h5>
+
+                <p>
+                    <i class="fa-solid fa-location-dot me-2"></i>
+                    Karachi, Pakistan
+                </p>
+
+                <p>
+                    <i class="fa-solid fa-phone me-2"></i>
+                    +92 300 1234567
+                </p>
+
+                <p>
+                    <i class="fa-solid fa-envelope me-2"></i>
+                    hello@freshmart.com
+                </p>
+
+            </div>
+
+
+        </div>
+
+
+        <div class="copyright">
+
+            © 2026 FreshMart.
+            All Rights Reserved.
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+<!-- =========================
+     CART OVERLAY
+========================= -->
+
+<div
+    class="cart-overlay"
+    id="cartOverlay"
+    onclick="closeCart()"
+></div>
+
+
+<!-- =========================
+     CART SIDEBAR
+========================= -->
+
+<div
+    class="cart-sidebar"
+    id="cartSidebar"
+>
+
+    <div class="cart-header">
+
+        <h4>
+            <i class="fa-solid fa-cart-shopping me-2"></i>
+            Your Cart
+        </h4>
+
+        <button
+            class="close-cart"
+            onclick="closeCart()"
+        >
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+    </div>
+
+
+    <div
+        class="cart-items"
+        id="cartItems"
+    >
+
+        <div class="empty-cart">
+
+            <i class="fa-solid fa-cart-shopping"></i>
+
+            <h5>
+                Your cart is empty
+            </h5>
+
+            <p>
+                Add some delicious products.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="cart-footer">
+
+        <div class="cart-total">
+
+            <span>
+                Total
+            </span>
+
+            <span id="cartTotal">
+                Rs. 0
+            </span>
+
+        </div>
+
+        <button
+            class="checkout-btn"
+            onclick="checkout()"
+        >
+            Proceed to Checkout
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- Bootstrap JS -->
+
+<script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+></script>
+
+
+<script>
+
+    /* =========================
+       CART DATA
+    ========================= */
+
+    let cart = [];
+
+
+    /* =========================
+       ADD TO CART
+    ========================= */
+
+    function addToCart(name, price, image) {
+
+        const existingProduct =
+            cart.find(item => item.name === name);
+
+        if (existingProduct) {
+
+            existingProduct.quantity++;
+
+        } else {
+
+            cart.push({
+                name: name,
+                price: price,
+                image: image,
+                quantity: 1
+            });
+
+        }
+
+        updateCart();
+
+        openCart();
+
+    }
+
+
+    /* =========================
+       UPDATE CART
+    ========================= */
+
+    function updateCart() {
+
+        const cartItems =
+            document.getElementById("cartItems");
+
+        const cartCount =
+            document.getElementById("cartCount");
+
+        const cartTotal =
+            document.getElementById("cartTotal");
+
+
+        let totalItems = 0;
+        let totalPrice = 0;
+
+
+        cart.forEach(item => {
+
+            totalItems += item.quantity;
+
+            totalPrice +=
+                item.price * item.quantity;
+
+        });
+
+
+        cartCount.innerText = totalItems;
+
+        cartTotal.innerText =
+            "Rs. " + totalPrice;
+
+
+        if (cart.length === 0) {
+
+            cartItems.innerHTML = `
+
+                <div class="empty-cart">
+
+                    <i class="fa-solid fa-cart-shopping"></i>
+
+                    <h5>
+                        Your cart is empty
+                    </h5>
+
+                    <p>
+                        Add some delicious products.
+                    </p>
+
+                </div>
+
+            `;
+
+            return;
+
+        }
+
+
+        cartItems.innerHTML = "";
+
+
+        cart.forEach((item, index) => {
+
+            cartItems.innerHTML += `
+
+                <div class="cart-item">
+
+                    <img
+                        src="${item.image}"
+                        alt="${item.name}"
+                    >
+
+                    <div class="cart-item-info">
+
+                        <h6>
+                            ${item.name}
+                        </h6>
+
+                        <div class="cart-price">
+                            Rs. ${item.price}
+                        </div>
+
+                        <div class="quantity">
+
+                            <button
+                                onclick="changeQuantity(${index}, -1)"
+                            >
+                                -
+                            </button>
+
+                            <span>
+                                ${item.quantity}
+                            </span>
+
+                            <button
+                                onclick="changeQuantity(${index}, 1)"
+                            >
+                                +
+                            </button>
+
+                            <button
+                                onclick="removeItem(${index})"
+                                style="
+                                    margin-left:8px;
+                                    background:#ffe8e8;
+                                    color:#dc3545;
+                                "
+                            >
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            `;
+
+        });
+
+    }
+
+
+    /* =========================
+       CHANGE QUANTITY
+    ========================= */
+
+    function changeQuantity(index, change) {
+
+        cart[index].quantity += change;
+
+
+        if (cart[index].quantity <= 0) {
+
+            cart.splice(index, 1);
+
+        }
+
+
+        updateCart();
+
+    }
+
+
+    /* =========================
+       REMOVE ITEM
+    ========================= */
+
+    function removeItem(index) {
+
+        cart.splice(index, 1);
+
+        updateCart();
+
+    }
+
+
+    /* =========================
+       OPEN CART
+    ========================= */
+
+    function openCart() {
+
+        document
+            .getElementById("cartSidebar")
+            .classList.add("show");
+
+        document
+            .getElementById("cartOverlay")
+            .classList.add("show");
+
+    }
+
+
+    /* =========================
+       CLOSE CART
+    ========================= */
+
+    function closeCart() {
+
+        document
+            .getElementById("cartSidebar")
+            .classList.remove("show");
+
+        document
+            .getElementById("cartOverlay")
+            .classList.remove("show");
+
+    }
+
+
+    /* =========================
+       CATEGORY FILTER
+    ========================= */
+
+    function filterProducts(category, element) {
+
+        const products =
+            document.querySelectorAll(".product-item");
+
+
+        document
+            .querySelectorAll(".category-card")
+            .forEach(card => {
+
+                card.classList.remove("active");
+
+            });
+
+
+        element.classList.add("active");
+
+
+        products.forEach(product => {
+
+            const productCategory =
+                product.dataset.category;
+
+
+            if (
+                category === "all" ||
+                productCategory === category
+            ) {
+
+                product.style.display = "";
+
+            } else {
+
+                product.style.display = "none";
+
+            }
+
+        });
+
+    }
+
+
+    /* =========================
+       SEARCH
+    ========================= */
+
+    function searchProducts() {
+
+        const search =
+            document
+                .getElementById("searchInput")
+                .value
+                .toLowerCase();
+
+
+        const products =
+            document.querySelectorAll(".product-item");
+
+
+        products.forEach(product => {
+
+            const name =
+                product.dataset.name.toLowerCase();
+
+
+            if (name.includes(search)) {
+
+                product.style.display = "";
+
+            } else {
+
+                product.style.display = "none";
+
+            }
+
+        });
+
+    }
+
+
+    /* =========================
+       FOCUS SEARCH
+    ========================= */
+
+    function focusSearch() {
+
+        document
+            .getElementById("products")
+            .scrollIntoView({
+                behavior: "smooth"
+            });
+
+
+        setTimeout(() => {
+
+            document
+                .getElementById("searchInput")
+                .focus();
+
+        }, 600);
+
+    }
+
+
+    /* =========================
+       CHECKOUT
+    ========================= */
+
+    function checkout() {
+
+        if (cart.length === 0) {
+
+            alert(
+                "Your cart is empty. Please add some products first."
+            );
+
+            return;
+
+        }
+
+
+        alert(
+            "Thank you for shopping with FreshMart! Checkout page can be connected here."
+        );
+
+    }
+
+
+    /* =========================
+       NEWSLETTER
+    ========================= */
+
+    function subscribeNewsletter(event) {
+
+        event.preventDefault();
+
+
+        const email =
+            event.target.querySelector("input").value;
+
+
+        alert(
+            "Thank you! " +
+            email +
+            " has been subscribed successfully."
+        );
+
+
+        event.target.reset();
+
+    }
+
+
+    /* =========================
+       INITIALIZE
+    ========================= */
+
+    updateCart();
+
+</script>
+
+
+</body>
+>>>>>>> b439bc2d514a100d78adf0d079bfb0a6897fd382
 </html>
